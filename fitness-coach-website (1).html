@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milchtuetenmax | Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A1A1A;
+            --accent: #C49A6C;
+            --accent-dark: #A67C52;
+            --secondary: #F8F8F8;
+            --text: #2C2C2C;
+            --text-dim: #6B6B6B;
+            --bg: #FFFFFF;
+            --border: #E5E5E5;
+            --gradient: linear-gradient(135deg, #C49A6C 0%, #D4AF7D 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 400;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 5% 5%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 50%, rgba(196, 154, 108, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(196, 154, 108, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, -50px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+            animation: slideUp 1s ease-out;
+            background: linear-gradient(135deg, #1A1A1A 0%, #C49A6C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            max-width: 900px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text .highlight {
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            animation: slideUp 1s ease-out 0.2s both;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1.4rem 3.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 1s ease-out 0.4s both;
+            border: 2px solid var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.15);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(196, 154, 108, 0.3);
+            background: var(--gradient);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .hero-image {
+            display: none;
+        }
+
+        .hero-image-container {
+            display: none;
+        }
+
+        .hero-image-container img {
+            display: none;
+        }
+
+        .hero-stats {
+            display: none;
+        }
+
+        .stat {
+            display: none;
+        }
+
+        .stat-number {
+            display: none;
+        }
+
+        .stat-label {
+            display: none;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 5%;
+            background: var(--secondary);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(196, 154, 108, 0.25);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            display: none;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 10rem 5%;
+            background: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 154, 108, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1A1A1A 0%, #C49A6C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-content p {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 1.6rem 4.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(196, 154, 108, 0.2);
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+            transition: left 0.5s;
+        }
+
+        .contact-button:hover::before {
+            left: 100%;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(196, 154, 108, 0.35);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(196, 154, 108, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(196, 154, 108, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 12px;
+            position: relative;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: slideDown 0.4s;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: var(--secondary);
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .close {
+            color: var(--text);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 3rem;
+            max-height: calc(90vh - 100px);
+            overflow-y: auto;
+            background: white;
+        }
+
+        .modal-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .modal-body p {
+            line-height: 1.8;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .modal-body ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Milchtuetenmax | coaching</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Erreiche deine <span class="highlight">Fitness-Ziele</span></h1>
+                <p>Individuelles Personal Training, das dich zu deiner besten Version macht. Wissenschaftlich fundiert. Nachhaltig effektiv.</p>
+                <a href="#contact" class="cta-button">Kostenloses Erstgespräch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">Meine Leistungen</div>
+                <h2 class="section-title">Was ich anbiete</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💪</div>
+                    <h3>Personal Training</h3>
+                    <p>Individuell zugeschnittene Trainingspläne, die auf deine Ziele und deinen aktuellen Fitnesslevel abgestimmt sind. 1-zu-1 Betreuung für maximale Ergebnisse.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h3>Ernährungsberatung</h3>
+                    <p>Wissenschaftlich fundierte Ernährungspläne, die zu deinem Lifestyle passen. Keine Diät, sondern nachhaltige Ernährungsumstellung für langfristigen Erfolg.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Online Coaching</h3>
+                    <p>Flexibles Training von überall. Mit App-basiertem Coaching, regelmäßigen Check-ins und Anpassungen deines Plans für optimale Fortschritte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="contact-content">
+                <h2>Bereit zu starten?</h2>
+                <p>Buche jetzt dein kostenloses Erstgespräch und lass uns gemeinsam deinen individuellen Trainingsplan entwickeln.</p>
+                <a href="https://tally.so/r/dWx2ey" target="_blank" class="contact-button">Jetzt Termin buchen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Milchtuetenmax</h3>
+                <p>Personal Coaching<br>Bamberg, Deutschland</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#" onclick="openModal('impressum'); return false;">Impressum</a></li>
+                    <li><a href="#" onclick="openModal('agb'); return false;">AGB</a></li>
+                    <li><a href="#" onclick="openModal('datenschutz'); return false;">Datenschutz</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="mailto:strapunity@gmail.com">strapunity@gmail.com</a></li>
+                    <li><a href="tel:+491794156333">+49 179 4156333</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Strapunity Einzelunternehmen. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Impressum Modal -->
+    <div id="impressumModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Impressum</h2>
+                <button class="close" onclick="closeModal('impressum')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Angaben gemäß § 5 TMG</h3>
+                <p>
+                    Strapunity Einzelunternehmen<br>
+                    Joseph-Manger-Straße 4a<br>
+                    96050 Bamberg<br>
+                    Deutschland
+                </p>
+
+                <h3>Vertreten durch</h3>
+                <p>Maximilian Winkelbach</p>
+
+                <h3>Kontakt</h3>
+                <p>
+                    Telefon: +49 179 4156333<br>
+                    E-Mail: strapunity@gmail.com
+                </p>
+
+                <h3>Umsatzsteuer-ID</h3>
+                <p>Keine vorhanden.</p>
+
+                <h3>Haftungsausschluss</h3>
+                <p><strong>Haftung für Inhalte</strong></p>
+                <p>
+                    Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                </p>
+
+                <p><strong>Haftung für Links</strong></p>
+                <p>
+                    Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+                </p>
+
+                <p><strong>Urheberrecht</strong></p>
+                <p>
+                    Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AGB Modal -->
+    <div id="agbModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Allgemeine Geschäftsbedingungen</h2>
+                <button class="close" onclick="closeModal('agb')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>§ 1 Geltungsbereich</h3>
+                <p>
+                    Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über Personal Training und Coaching-Leistungen zwischen Strapunity Einzelunternehmen (nachfolgend "Trainer") und dem Kunden.
+                </p>
+
+                <h3>§ 2 Vertragsschluss</h3>
+                <p>
+                    Der Vertrag kommt durch die Buchung des Kunden und die Bestätigung durch den Trainer zustande. Die Buchung kann online über das Buchungsformular oder per E-Mail erfolgen.
+                </p>
+
+                <h3>§ 3 Leistungsumfang</h3>
+                <p>
+                    Der Trainer erbringt Personal Training- und Coaching-Leistungen gemäß der gebuchten Vereinbarung. Der genaue Leistungsumfang wird individuell mit dem Kunden abgestimmt und kann Folgendes umfassen:
+                </p>
+                <ul>
+                    <li>Individuelles Personal Training (1-zu-1)</li>
+                    <li>Erstellung personalisierter Trainingspläne</li>
+                    <li>Ernährungsberatung und Ernährungspläne</li>
+                    <li>Online-Coaching mit regelmäßigen Check-ins</li>
+                </ul>
+
+                <h3>§ 4 Preise und Zahlungsbedingungen</h3>
+                <p>
+                    Es gelten die zum Zeitpunkt der Buchung angegebenen Preise. Die Zahlung erfolgt nach Vereinbarung per Rechnung, Überweisung oder andere vereinbarte Zahlungsmethoden.
+                </p>
+
+                <h3>§ 5 Terminvereinbarung und Absage</h3>
+                <p>
+                    Termine werden individuell zwischen Trainer und Kunde vereinbart. Absagen müssen mindestens 24 Stunden vor dem vereinbarten Termin erfolgen. Bei kurzfristigeren Absagen kann der Trainer die volle Gebühr berechnen.
+                </p>
+
+                <h3>§ 6 Gesundheitszustand</h3>
+                <p>
+                    Der Kunde versichert, dass keine gesundheitlichen Bedenken gegen die Durchführung des Trainings bestehen. Bei bestehenden Erkrankungen oder Verletzungen ist der Trainer unverzüglich zu informieren. Im Zweifelsfall ist eine ärztliche Unbedenklichkeitsbescheinigung vorzulegen.
+                </p>
+
+                <h3>§ 7 Haftung</h3>
+                <p>
+                    Der Kunde nimmt eigenverantwortlich am Training teil. Der Trainer haftet nur für Vorsatz und grobe Fahrlässigkeit. Die Haftung für leichte Fahrlässigkeit ist ausgeschlossen, soweit nicht Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit betroffen sind.
+                </p>
+
+                <h3>§ 8 Widerrufsrecht</h3>
+                <p>
+                    Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Detaillierte Informationen zum Widerrufsrecht werden bei Vertragsschluss mitgeteilt.
+                </p>
+
+                <h3>§ 9 Schlussbestimmungen</h3>
+                <p>
+                    Es gilt deutsches Recht. Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datenschutz Modal -->
+    <div id="datenschutzModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Datenschutzerklärung</h2>
+                <button class="close" onclick="closeModal('datenschutz')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>1. Datenschutz auf einen Blick</h3>
+                <p><strong>Allgemeine Hinweise</strong></p>
+                <p>
+                    Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.
+                </p>
+
+                <h3>2. Verantwortliche Stelle</h3>
+                <p>
+                    Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br><br>
+                    Strapunity Einzelunternehmen<br>
+                    Maximilian Winkelbach<br>
+                    Joseph-Manger-Straße 4a<br>
+                    96050 Bamberg<br>
+                    Telefon: +49 179 4156333<br>
+                    E-Mail: strapunity@gmail.com
+                </p>
+
+                <h3>3. Datenerfassung auf dieser Website</h3>
+                <p><strong>Server-Log-Dateien</strong></p>
+                <p>
+                    Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:
+                </p>
+                <ul>
+                    <li>Browsertyp und Browserversion</li>
+                    <li>Verwendetes Betriebssystem</li>
+                    <li>Referrer URL</li>
+                    <li>Hostname des zugreifenden Rechners</li>
+                    <li>Uhrzeit der Serveranfrage</li>
+                    <li>IP-Adresse</li>
+                </ul>
+
+                <p><strong>Kontaktformular</strong></p>
+                <p>
+                    Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
+                </p>
+
+                <h3>4. Ihre Rechte</h3>
+                <p>Sie haben jederzeit das Recht:</p>
+                <ul>
+                    <li>Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten zu erhalten</li>
+                    <li>Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer Daten zu verlangen</li>
+                    <li>Der Verarbeitung Ihrer Daten zu widersprechen</li>
+                    <li>Ihre Daten in einem strukturierten, gängigen Format zu erhalten (Datenportabilität)</li>
+                    <li>Sich bei einer Aufsichtsbehörde zu beschweren</li>
+                </ul>
+
+                <h3>5. Speicherdauer</h3>
+                <p>
+                    Wir speichern personenbezogene Daten nur so lange, wie es für die Erfüllung der jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen.
+                </p>
+
+                <h3>6. Datensicherheit</h3>
+                <p>
+                    Wir verwenden innerhalb des Website-Besuchs das verbreitete SSL-Verfahren (Secure Socket Layer) in Verbindung mit der jeweils höchsten Verschlüsselungsstufe, die von Ihrem Browser unterstützt wird.
+                </p>
+
+                <h3>7. Cookies</h3>
+                <p>
+                    Diese Website verwendet keine Cookies zur Analyse des Nutzerverhaltens. Technisch notwendige Cookies können zum Betrieb der Website eingesetzt werden.
+                </p>
+
+                <h3>8. Externe Links</h3>
+                <p>
+                    Diese Website enthält Links zu externen Websites (z.B. Tally.so für Buchungen). Für die Inhalte und Datenschutzpraktiken dieser externen Websites sind deren Betreiber verantwortlich.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal functions
+        function openModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+               
